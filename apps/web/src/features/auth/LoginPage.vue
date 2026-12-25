@@ -19,7 +19,8 @@ const DEMO: { role: Role; title: string; text: string; icon: typeof Eye }[] = [
   { role: 'viewer', title: 'Continue as Viewer', text: 'Read-only access', icon: Eye },
 ]
 
-useTitle('Sign in to AdLedger')
+// the only page search engines see, so it is named after the product
+useTitle('AdLedger – ad campaign budgets, spend and ROI in one place')
 const auth = useAuthStore()
 const route = useRoute()
 const router = useRouter()
@@ -63,10 +64,14 @@ const onSubmit = handleSubmit(signIn)
           <AppLogo />AdLedger
         </div>
         <h1
-          class="mt-[30px] mb-7 font-display text-4xl leading-[1.08] font-semibold tracking-[-0.025em] text-balance"
+          class="mt-[30px] mb-3 font-display text-4xl leading-[1.08] font-semibold tracking-[-0.025em] text-balance"
         >
           Every campaign, down to the last dollar
         </h1>
+        <p class="mb-7 text-[15px] text-ink-2">
+          Budgets, spend, revenue and ROI for every client of your ad agency. Look around the demo,
+          no sign-up needed.
+        </p>
 
         <div class="grid gap-2.5">
           <button
