@@ -38,11 +38,13 @@ test('filter transactions and open the same view from a link', async ({ page, co
   await expect.poll(() => other.locator('tbody tr').allInnerTexts()).toEqual(expected)
 })
 
-test('create a campaign', async ({ page }) => {
+test('create a campaign and delete it', async ({ page }) => {
+  // the test also runs against the live demo, so it needs its own name and cleans up
+  const name = `Spring launch ${Date.now()}`
   await signIn(page, 'Admin', '/campaigns')
   await page.getByRole('link', { name: 'New campaign' }).click()
   const form = page.getByRole('dialog', { name: 'New campaign' })
-  await form.getByLabel('Name').fill('Spring launch')
+  await form.getByLabel('Name').fill(name)
   await form.getByLabel('Client').click()
   await page
     .getByRole('listbox')
@@ -52,11 +54,20 @@ test('create a campaign', async ({ page }) => {
   await form.getByLabel('Budget').fill('12500')
   await form.getByRole('button', { name: 'Create campaign' }).click()
 
-  await expect(page.getByRole('heading', { name: 'Spring launch', level: 1 })).toBeVisible()
+  await expect(page.getByRole('heading', { name, level: 1 })).toBeVisible()
   await expect(page.getByText('$0 of $12,500')).toBeVisible()
   await page.getByRole('link', { name: 'Campaigns' }).first().click()
-  await page.getByRole('searchbox').fill('Spring launch')
+  await page.getByRole('searchbox').fill(name)
   await expect(page.locator('tbody tr')).toHaveCount(1)
+
+  await page.locator('tbody tr').click()
+  await page.getByRole('button', { name: 'Delete campaign' }).click()
+  await page.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click()
+  await expect(page).toHaveURL(/\/campaigns(\?|$)/)
+  await page.getByRole('searchbox').fill(name)
+  await expect(
+    page.getByRole('heading', { name: 'No campaigns match these filters' }),
+  ).toBeVisible()
 })
 
 test('a viewer sees no way to edit', async ({ page }) => {

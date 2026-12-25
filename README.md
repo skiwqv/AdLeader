@@ -2,6 +2,10 @@
 
 A small CRM for ad agencies: campaigns, clients and every dollar spent or earned, in one place.
 
+**[Open the demo](https://adledger.andreus0212.workers.dev)**
+
+[![CI](https://github.com/skiwqv/AdLeader/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/skiwqv/AdLeader/actions/workflows/ci.yml)
+
 ## Demo accounts
 
 | Role   | Email                | Can do                                       |
@@ -92,23 +96,37 @@ pnpm test:e2e   # builds the app and runs it in a browser against the Worker and
 Playwright needs a browser once: `pnpm exec playwright install chromium`. To use an installed one instead, set
 `PW_CHANNEL` to `chrome` or `msedge`.
 
-A pre-commit hook lints and formats staged files. CI runs lint, types, tests, the build and the browser tests on
-every push to `main` and every pull request.
+A pre-commit hook lints and formats staged files. CI runs everything on every pull request and every push to `main`.
+
+`E2E_BASE_URL=<address> pnpm test:e2e` runs the browser tests against a deployed site.
 
 ## Deploy
 
-Needs a Cloudflare account. From `apps/api`:
+A push to `main` runs all checks, applies the database migrations, deploys the Worker and then runs the browser
+tests against the live site. A pull request gets a comment with a preview link; previews share the demo database.
+
+GitHub needs one secret, `CLOUDFLARE_API_TOKEN`, with the account permissions _Workers Scripts: Edit_ and
+_D1: Edit_.
+
+<details>
+<summary>Setting it up in another Cloudflare account</summary>
+
+Put your `account_id` into `apps/api/wrangler.jsonc`, change the addresses in `.github/workflows/ci.yml`, then run
+from `apps/api`:
 
 ```sh
 pnpm wrangler login
 pnpm wrangler d1 create adledger      # put the printed database_id into wrangler.jsonc
-pnpm wrangler secret put JWT_SECRET   # any long random string
 pnpm db:migrate --remote
 pnpm db:seed --remote
-pnpm --filter @adledger/web build:full && pnpm run deploy
+pnpm --filter @adledger/web build:full
+pnpm run deploy
+pnpm wrangler secret put JWT_SECRET   # any long random string
 ```
+
+</details>
 
 ## Next
 
-- Deploy from CI on every push to `main`, preview links in pull requests
+- Audit log: who changed what and when
 - Row virtualization for long pages, live updates
