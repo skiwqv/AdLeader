@@ -1,0 +1,198 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* the palette is closed: only tokens are available as utilities */
+@theme inline {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-tint: var(--tint);
+  --color-field: var(--field);
+  --color-hover: var(--hover);
+  --color-select: var(--select);
+  --color-track: var(--track);
+  --color-thumb: var(--thumb);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-act: var(--act);
+  --color-act-hover: var(--act-hover);
+  --color-act-ink: var(--act-ink);
+  --color-focus: var(--focus);
+  --color-spend: var(--spend);
+  --color-rev: var(--rev);
+  --color-rev-ink: var(--rev-ink);
+  --color-refund: var(--refund);
+  --color-refund-ink: var(--refund-ink);
+  --color-good: var(--good);
+  --color-danger: var(--danger);
+  --color-st-active: var(--st-active);
+  --color-st-paused: var(--st-paused);
+  --color-scrim: var(--scrim);
+
+  --font-sans: 'Geist Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Funnel Display', 'Geist Variable', system-ui, sans-serif;
+
+  --breakpoint-md: 47.5rem;
+  --breakpoint-lg: 70rem;
+
+  --radius-chip: 7px;
+  --radius-control: 10px;
+  --radius-panel: 14px;
+
+  --shadow-float: var(--shadow);
+  --shadow-ring: var(--shadow-1);
+
+  --ease-out-soft: var(--ease);
+
+  --animate-fade: fade 0.2s;
+  --animate-pop: pop 0.16s var(--ease);
+  --animate-slide: slide 0.3s var(--ease);
+  --animate-grow: grow-x 0.6s var(--ease) both;
+  --animate-rise: grow-y 0.6s var(--ease) both;
+  --animate-toast: toast 0.3s var(--ease);
+  --animate-nudge: nudge 0.3s;
+  --animate-shine: shine 1.4s linear infinite;
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(-5px) scale(0.98);
+    }
+  }
+  @keyframes slide {
+    from {
+      opacity: 0;
+      transform: translateX(60px);
+    }
+  }
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes grow-y {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes toast {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+    }
+  }
+  @keyframes nudge {
+    30% {
+      transform: translateX(-4px);
+    }
+    65% {
+      transform: translateX(3px);
+    }
+  }
+  @keyframes shine {
+    from {
+      background-position: 120% 0;
+    }
+    to {
+      background-position: -60% 0;
+    }
+  }
+}
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+  }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-2) transparent;
+  }
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+/* one look for everything a person types into or picks from */
+@utility field {
+  width: 100%;
+  height: 38px;
+  padding-inline: 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: var(--field);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    background-color 0.15s;
+  &::placeholder {
+    color: var(--ink-2);
+    opacity: 1;
+  }
+  &:hover {
+    border-color: var(--ink-2);
+  }
+  &:focus-visible,
+  &[data-state='open'] {
+    outline: none;
+    border-color: var(--focus);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 28%, transparent);
+  }
+  &[aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* small read-only tables inside panels; big lists use DataTable */
+@utility simple {
+  width: 100%;
+  & th {
+    padding: 0 12px 9px 0;
+    color: var(--ink-2);
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+  }
+  & td {
+    height: var(--row);
+    padding-right: 12px;
+    border-top: 1px solid var(--line);
+    white-space: nowrap;
+  }
+}

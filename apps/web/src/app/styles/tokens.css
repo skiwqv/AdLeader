@@ -1,0 +1,112 @@
+/*
+  Colour roles:
+  navy  = the frame: sidebar, main chart, primary buttons on light
+  cyan  = brand and revenue
+  coral = spend
+  amber = refunds and warnings
+  mist  = quiet fills: cards, inputs, totals
+*/
+:root {
+  color-scheme: light;
+
+  /* surfaces, back to front */
+  --canvas: #ffffff;
+  --panel: #ffffff;
+  --raised: #ffffff;
+  --tint: #edf5f7;
+  --field: #edf5f7; /* inputs are filled, so they read as inputs on any surface */
+  --hover: #f1f7f9;
+  --select: #d3eef3;
+  --track: #e1ebee;
+  --thumb: #ffffff;
+  --line: #dfe7ea;
+  --line-2: #7a8993; /* control borders, 3:1 */
+
+  --ink: #18212d;
+  --ink-2: #52606d;
+
+  --brand: #58c7d8;
+  --brand-ink: #14202c; /* text on brand */
+  --act: #222f40;
+  --act-hover: #35465c;
+  --act-ink: #ffffff;
+  --focus: #0f7f91;
+
+  --spend: #f0583a;
+  --rev: #1496aa;
+  --rev-ink: #0c6d7d;
+  --refund: #b98300;
+  --refund-ink: #805800;
+  --good: #0f7350;
+  --danger: #c2302a;
+
+  --ch-google: #128a6c;
+  --ch-meta: #4270c4;
+  --ch-tiktok: #cc4687;
+  --ch-display: #8a7a1c;
+
+  --st-active: #17a077;
+  --st-paused: #c98a00;
+
+  --scrim: rgb(20 30 42 / 0.45);
+  --shadow:
+    0 0 0 1px rgb(24 33 45 / 0.08), 0 4px 10px rgb(24 33 45 / 0.06),
+    0 18px 48px rgb(24 33 45 / 0.18);
+  --shadow-1: 0 0 0 1px #cfdade;
+
+  --row: 44px;
+  --ease: cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+
+/* .navy: a dark surface inside either theme (sidebar, main chart, sign-in art) */
+:root[data-theme='dark'],
+.navy {
+  color-scheme: dark;
+
+  --canvas: #111923;
+  --panel: #1b2533;
+  --raised: #26344a;
+  --tint: #1b2533;
+  --field: #2a394d;
+  --hover: #233042;
+  --select: #1f4a58;
+  --track: #32425a;
+  --thumb: #4d617e;
+  --line: #2b394c;
+  --line-2: #74869d;
+
+  --ink: #f1f5f8;
+  --ink-2: #a9b8c8;
+
+  --act: #58c7d8;
+  --act-hover: #82d9e6;
+  --act-ink: #14202c;
+  --focus: #8fdfeb;
+
+  --spend: #f2694b;
+  --rev: #58c7d8;
+  --rev-ink: #7bd6e4;
+  --refund: #c49125;
+  --refund-ink: #f3c563;
+  --good: #5fd3a4;
+  --danger: #ff9489;
+
+  --ch-google: #2fa585;
+  --ch-meta: #6690e0;
+  --ch-tiktok: #de6ba2;
+  --ch-display: #a69531;
+
+  --st-active: #35c795;
+  --st-paused: #e0a63a;
+
+  --scrim: rgb(5 9 14 / 0.65);
+  --shadow: 0 0 0 1px #3b4d66, 0 18px 48px rgb(0 0 0 / 0.5);
+  --shadow-1: 0 0 0 1px #44566f;
+}
+.navy {
+  --panel: #222f40;
+  --hover: #2c3b50;
+  --track: #35465e;
+  --line: #34445a;
+  color: var(--ink);
+}

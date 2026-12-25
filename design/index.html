@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AdLedger</title>
+<script>
+  // set the theme before first paint so it never flashes
+  (function () {
+    var t = 'system';
+    try { t = localStorage.getItem('adl.theme') || 'system'; } catch (e) {}
+    var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="root"></div>
+<div id="pop" class="pop" hidden></div>
+<div id="tip" class="tip" hidden></div>
+<dialog id="drawer" class="drawer" closedby="none"></dialog>
+<dialog id="confirm" class="confirm"></dialog>
+<dialog id="palette" class="palette" aria-label="Quick search"></dialog>
+<div id="toasts" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="ui.js"></script>
+<script src="table.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

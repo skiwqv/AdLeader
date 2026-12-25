@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Ad campaigns and their money in one place: budgets, spend, revenue and ROI."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>AdLedger</title>
+    <script>
+      // set the theme before the first paint so it never flashes
+      ;(function () {
+        var theme = 'system'
+        try {
+          theme = localStorage.getItem('adledger:theme') || 'system'
+        } catch (e) {}
+        var isDark =
+          theme === 'dark' ||
+          (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = isDark ? 'dark' : 'light'
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/app/main.ts"></script>
+  </body>
+</html>
