@@ -5,13 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:full": "vite --mode api",
     "build": "vue-tsc --noEmit && vite build",
+    "build:full": "vue-tsc --noEmit && vite build --mode api",
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"
   },
   "dependencies": {
+    "@adledger/demo": "workspace:*",
     "@adledger/schemas": "workspace:*",
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource/funnel-display": "^5.3.1",

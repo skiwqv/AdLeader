@@ -7,7 +7,7 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   plugins: [vue(), tailwindcss(), msw()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-  server: { port: 5173 },
+  server: { port: 5173, proxy: { '/api': 'http://localhost:8787' } },
   preview: { port: 4174 },
   test: {
     environment: 'happy-dom',

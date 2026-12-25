@@ -63,9 +63,17 @@ const NOTES: Record<TransactionType, string[]> = {
 }
 const FALLBACK_CHANNELS: Channel[] = ['google', 'google', 'meta', 'meta', 'tiktok', 'display']
 
-export function createSeed(today: string, campaignCount = 300) {
-  const random = createRandom(20261225)
+const SEED = 20261225
 
+/**
+ * Clients and campaigns alone. All dates count from `today` and nothing else depends on it,
+ * so another day gives the same companies and campaigns, only moved in time.
+ */
+export function createDirectory(
+  today: string,
+  campaignCount = 300,
+  random = createRandom(SEED),
+): { clients: ClientRow[]; campaigns: CampaignRow[] } {
   const weights: number[] = []
   const clients = COMPANIES.map(([name, industry, country], i): ClientRow => {
     weights.push(0.35 + random.next() * random.next() * 3)
@@ -104,6 +112,13 @@ export function createSeed(today: string, campaignCount = 300) {
       status: statusOf(startDate, endDate),
     }
   })
+
+  return { clients, campaigns }
+}
+
+export function createSeed(today: string, campaignCount?: number) {
+  const random = createRandom(SEED)
+  const { clients, campaigns } = createDirectory(today, campaignCount, random)
 
   const transactionsOf = (campaign: CampaignRow): Omit<TransactionRow, 'id'>[] => {
     if (campaign.status === 'draft') return []

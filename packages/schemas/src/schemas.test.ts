@@ -9,6 +9,7 @@ import {
   parseQuery,
   roi,
   sumFlow,
+  toCsv,
   toQuery,
   transactionQuerySchema,
 } from '.'
@@ -115,4 +116,8 @@ describe('campaign', () => {
     expect(at(3000).issue).toBe('fast')
     expect(at(5001).issue).toBe('over')
   })
+})
+
+it('escapes quotes in CSV and disarms formulas, but leaves numbers alone', () => {
+  expect(toCsv([['Say "hi"', -5, '=1+1']])).toBe('\uFEFF"Say ""hi""","-5","\'=1+1"')
 })

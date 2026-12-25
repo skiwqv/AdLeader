@@ -1,6 +1,6 @@
+import { createDb } from '@adledger/demo'
 import { today } from '@adledger/schemas'
 import { network } from 'virtual:msw'
-import { createDb } from './db'
 import { createHandlers } from './handlers'
 
 /** A little latency keeps loading states visible, like on a real network. */

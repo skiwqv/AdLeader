@@ -22,12 +22,11 @@ export default defineConfig({
       },
     },
   ],
-  // the production build with the in-browser mock API
+  // the production build served by the Worker, with a freshly seeded local D1
   webServer: {
-    command: 'npx vite build && npx vite preview',
-    cwd: 'apps/web',
-    port: PORT,
+    command: 'pnpm preview:full',
+    url: `http://localhost:${PORT}/login`,
     reuseExistingServer: !isCi,
-    timeout: 120_000,
+    timeout: 180_000,
   },
 })
