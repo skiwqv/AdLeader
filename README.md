@@ -111,7 +111,7 @@ _D1: Edit_.
 <details>
 <summary>Setting it up in another Cloudflare account</summary>
 
-Put your `account_id` into `apps/api/wrangler.jsonc`, change the addresses in `.github/workflows/ci.yml`, then run
+Put your `account_id` into `apps/api/wrangler.jsonc`, change the site address in `.github/workflows/ci.yml`, `apps/web/.env`, `robots.txt` and `sitemap.xml`, then run
 from `apps/api`:
 
 ```sh
