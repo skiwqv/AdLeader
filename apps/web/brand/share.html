@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- 1200×630 picture for links in chats and social networks, rendered by render.ts -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AdLedger</title>
+    <link rel="stylesheet" href="../node_modules/@fontsource-variable/geist/index.css" />
+    <link rel="stylesheet" href="../node_modules/@fontsource/funnel-display/600.css" />
+    <style>
+      body {
+        position: relative;
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        overflow: hidden;
+        background: #58c7d8;
+        color: #14202c;
+        font-family: 'Geist Variable', sans-serif;
+      }
+      .text {
+        position: absolute;
+        top: 72px;
+        left: 72px;
+        width: 420px;
+      }
+      .brand {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        font: 600 38px 'Funnel Display';
+      }
+      .brand img {
+        width: 72px;
+        margin-left: -12px; /* the tile blends into the background, the bars line up with the text */
+      }
+      h1 {
+        margin: 70px 0 26px;
+        font: 600 62px/1.04 'Funnel Display';
+        letter-spacing: -0.025em;
+      }
+      p {
+        margin: 0;
+        color: #1d3340;
+        font-size: 27px;
+        line-height: 1.4;
+      }
+      .screen {
+        position: absolute;
+        top: 72px;
+        left: 548px;
+        width: 1000px;
+        border-radius: 18px;
+        box-shadow: 0 30px 80px rgb(20 32 44 / 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="text">
+      <div class="brand"><img src="../public/favicon.svg" alt="" />AdLedger</div>
+      <h1>Every campaign, down to the last dollar</h1>
+      <p>Budgets, spend, revenue and ROI for ad agencies</p>
+    </div>
+    <img class="screen" src="dashboard.png" alt="" />
+  </body>
+</html>

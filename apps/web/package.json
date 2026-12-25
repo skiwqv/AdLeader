@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "brand": "tsx brand/render.ts"
   },
   "dependencies": {
     "@adledger/demo": "workspace:*",
@@ -38,8 +39,10 @@
     "@vue/test-utils": "^2.6.0",
     "@vue/tsconfig": "^0.9.1",
     "happy-dom": "^21.0.4",
+    "@playwright/test": "^1.66.1",
     "msw": "^3.0.13",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.20.0",
     "vite": "^8.4.6",
     "vitest": "^5.1.2",
     "vue-tsc": "^3.4.4"

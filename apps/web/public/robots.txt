@@ -1,2 +1,4 @@
 User-agent: *
-Allow: /
+Disallow: /api/
+
+Sitemap: https://adledger.andreus0212.workers.dev/sitemap.xml
