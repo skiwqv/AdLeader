@@ -4,7 +4,7 @@ import { diffDays } from './dates'
 export type PaceIssue = 'over' | 'fast' | null
 
 /** Spending this far ahead of the calendar counts as a warning. */
-const FAST_MARGIN = 0.08
+export const FAST_MARGIN = 0.08
 
 export interface Pace {
   /** share of the budget already spent, may exceed 1 */

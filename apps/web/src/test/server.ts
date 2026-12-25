@@ -1,5 +1,5 @@
+import { createDb } from '@adledger/demo'
 import { setupServer } from 'msw/node'
-import { createDb } from '@/mocks/db'
 import { createHandlers } from '@/mocks/handlers'
 
 export const TODAY = '2026-12-25'

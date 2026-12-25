@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "pnpm --filter @adledger/web dev",
+    "dev:full": "pnpm --filter @adledger/api db:setup && pnpm -r --parallel dev:full",
     "build": "pnpm --filter @adledger/web build",
     "preview": "pnpm --filter @adledger/web preview",
     "lint": "eslint . --max-warnings 0",
@@ -18,7 +19,8 @@
     "test": "pnpm -r test",
     "test:e2e": "playwright test",
     "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test",
-    "prepare": "husky"
+    "prepare": "husky",
+    "preview:full": "pnpm --filter @adledger/web build:full && pnpm --filter @adledger/api preview"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

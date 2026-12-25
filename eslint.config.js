@@ -8,7 +8,13 @@ import globals from 'globals'
 import ts from 'typescript-eslint'
 
 export default defineConfig(
-  globalIgnores(['design/**', '**/dist/**', 'playwright-report/**', 'test-results/**']),
+  globalIgnores([
+    'design/**',
+    '**/dist/**',
+    '**/.wrangler/**',
+    'playwright-report/**',
+    'test-results/**',
+  ]),
 
   js.configs.recommended,
   {

@@ -2,6 +2,8 @@ packages:
   - apps/*
   - packages/*
 
+# none of these install scripts is needed: the packages work as downloaded
 allowBuilds:
-  # picks the Vue 2 or 3 build on install; the default is already Vue 3
-  vue-demi: false
+  vue-demi: false # picks the Vue 2 or 3 build; the default is already Vue 3
+  esbuild: false # its binary comes from an optional dependency
+  workerd: false # same

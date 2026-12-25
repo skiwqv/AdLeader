@@ -27,7 +27,7 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm build
+      - run: pnpm --filter @adledger/web build:full
 
   e2e:
     needs: check

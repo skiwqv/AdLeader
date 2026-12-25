@@ -37,8 +37,8 @@ import {
 import { createSeed, type CampaignRow, type TransactionRow } from './seed'
 
 /**
- * In-browser stand-in for the Worker + D1. It answers the same contract as the future API,
- * so the app does not know the difference. Changes live until the page is reloaded.
+ * The API's behaviour in plain JavaScript over arrays. The web app runs on it when there is no
+ * server, and the API tests compare every SQL query with it. Changes live as long as the object.
  */
 
 type SortKey = string | number
@@ -51,7 +51,7 @@ const EMPTY: Flow = { spend: 0, revenue: 0, refund: 0 }
 const includes = <T>(list: readonly T[] | undefined, value: T) => !list || list.includes(value)
 const within = (value: number, min = -Infinity, max = Infinity) => value >= min && value <= max
 const matches = (q: string | undefined, ...fields: (string | number)[]) =>
-  !q || fields.join(' ').toLowerCase().includes(q.toLowerCase())
+  !q || fields.some((field) => String(field).toLowerCase().includes(q.toLowerCase()))
 
 function sortBy<T extends { id: string | number }>(
   rows: T[],

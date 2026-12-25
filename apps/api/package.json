@@ -1,0 +1,32 @@
+{
+  "name": "@adledger/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:full": "wrangler dev --port 8787 --var JWT_SECRET:local-development-only",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "wrangler d1 migrations apply DB",
+    "db:seed": "tsx scripts/seed.ts && wrangler d1 execute DB --yes --file .wrangler/seed.sql",
+    "db:setup": "pnpm db:migrate --local && pnpm db:seed --local",
+    "preview": "pnpm db:migrate --local --persist-to .wrangler/preview && pnpm db:seed --local --persist-to .wrangler/preview && wrangler dev --port 4174 --persist-to .wrangler/preview --var JWT_SECRET:local-development-only"
+  },
+  "dependencies": {
+    "@adledger/demo": "workspace:*",
+    "@adledger/schemas": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^5.0.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@cloudflare/workers-types": "^5",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.20.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}
