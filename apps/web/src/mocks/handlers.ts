@@ -11,12 +11,13 @@ import {
   roleSchema,
   timeseriesQuerySchema,
   transactionQuerySchema,
+  transactionsToCsv,
   type LoginInput,
   type User,
 } from '@adledger/schemas'
+import { ConflictError, type Db } from '@adledger/demo'
 import { http, HttpResponse } from 'msw/http'
 import { z } from 'zod'
-import { ConflictError, type Db } from './db'
 
 const ACCOUNTS: (User & LoginInput)[] = roleSchema.options.map((role) => ({
   id: role,
@@ -94,8 +95,6 @@ const idOf = ({ params }: Context) => String(params.id)
 const bodyOf = async <T>(schema: z.ZodType<T>, { request }: Context) =>
   schema.parse(await request.json())
 
-const csvCell = (value: string | number) => `"${String(value).replace(/"/g, '""')}"`
-
 export function createHandlers(db: Db, latency = 0) {
   const user = (resolve: (ctx: Context) => unknown) => endpoint('user', resolve, latency)
   const admin = (resolve: (ctx: Context) => unknown) => endpoint('admin', resolve, latency)
@@ -128,29 +127,9 @@ export function createHandlers(db: Db, latency = 0) {
       '*/api/transactions/export',
       user((ctx) => {
         const rows = db.filterTransactions(parseQuery(transactionQuerySchema, queryOf(ctx)))
-        const header = [
-          'Number',
-          'Date',
-          'Client',
-          'Campaign',
-          'Channel',
-          'Type',
-          'Amount, USD',
-          'Note',
-        ]
-        const lines = rows.map((t) => [
-          t.id,
-          t.date,
-          t.clientName,
-          t.campaignName,
-          t.channel,
-          t.type,
-          t.amount,
-          t.note,
-        ])
-        const csv = [header, ...lines].map((line) => line.map(csvCell).join(',')).join('\r\n')
-        // the BOM makes Excel read the file as UTF-8
-        return new HttpResponse(`\uFEFF${csv}`, { headers: { 'Content-Type': 'text/csv' } })
+        return new HttpResponse(transactionsToCsv(rows), {
+          headers: { 'Content-Type': 'text/csv' },
+        })
       }),
     ),
     http.get(

@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "adledger",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "adledger", "migrations_dir": "migrations" },
+  ],
+  // the web app and the API share one origin, so the session cookie needs no CORS
+  "assets": {
+    "directory": "../web/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"],
+  },
+  // puts the demo data back every night, see src/db/demo.ts
+  "triggers": { "crons": ["5 0 * * *"] },
+}
